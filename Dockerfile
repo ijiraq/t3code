@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates curl git nginx \
+    ca-certificates curl git nginx nodejs \
     && rm -rf /var/lib/apt/lists/*
 
 # Install t3 CLI globally so any runtime UID can run it
