@@ -11,6 +11,7 @@ permissions:
 
 env:
   REGISTRY: images.canfar.net
+  PACKAGE: t3code
 
 jobs:
   build-and-publish:
@@ -22,7 +23,7 @@ jobs:
       - name: Validate Harbor project
         shell: bash
         run: |
-          if [ -z "${{ vars.CANFAR_REGISTRY_PROJECT }}" ]; then
+          if [ -z "${{ secrets.CANFAR_REGISTRY_PROJECT }}" ]; then
             echo "::error::Set the CANFAR_REGISTRY_PROJECT repository variable"
             exit 1
           fi
@@ -41,7 +42,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.REGISTRY }}/${{ vars.CANFAR_REGISTRY_PROJECT }}/t3code
+          images: ${{ env.REGISTRY }}/${{ secrets.CANFAR_REGISTRY_PROJECT }}/${{ env.PACKAGE }}
           tags: |
             type=ref,event=branch
             type=ref,event=tag
